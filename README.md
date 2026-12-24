@@ -38,12 +38,11 @@ cd Defendrix
 python -m venv .venv
 source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-python main.py
+python Defendrix/main.py      # opens the desktop app
 ```
  
-Threat intelligence needs API credentials, set as environment variables.
+For VirusTotal checks, set `VT_API_KEY` as an environment variable or add it to `SentinelLite/.env`.
  
-<!-- List the exact variable names here. -->
  
 ## 🖱️ Usage
  
@@ -51,6 +50,16 @@ Threat intelligence needs API credentials, set as environment variables.
 2. Start the scan.
 3. Review the attack surface summary and findings.
 4. Open the HTML report.
+
+### Command line
+
+```bash
+python Defendrix/main.py --headless --target http://localhost:3000 --report-path report.html
+```
+
+Login is supported with `--login-url`, `--username` and `--password`. Individual checks can be turned off with `--no-sqli`, `--no-xss`, `--no-ssti` and `--no-headers`.
+
+Exit codes: `0` no findings, `2` findings, `1` error.
  
 ## ⚙️ How it works
  
@@ -75,7 +84,7 @@ Detection looks at error patterns, payload reflection, response length changes a
  
 ```bash
 pip install pyinstaller
-pyinstaller --onefile --noconsole --collect-all PySide6 main.py
+pyinstaller --onefile --noconsole --paths . --collect-all PySide6 --name Defendrix Defendrix/main.py
 ```
  
 The output is in `dist/`.
@@ -93,8 +102,6 @@ Always verify findings manually.
 ## 🗺️ Roadmap
  
 - JavaScript-aware crawling
-- Authenticated scanning
 - Access control tests
 - Wider OWASP coverage
 - CI/CD integration
- 
