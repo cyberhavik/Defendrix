@@ -1,12 +1,11 @@
 # 🛡️ Defendrix
 ## Modular Web Application Vulnerability Assessment Framework
 ---
-Originally built on my other account, @Saurav-Astro.
 
 ## 🚀 Overview
 
 Defendrix is a modular web application vulnerability assessment framework designed to identify critical security weaknesses in modern web applications.
-
+Originally built on my other account, @Saurav-Astro.
 It dynamically discovers endpoints, maps the attack surface, and performs automated vulnerability testing aligned with key OWASP security standards.
 
 Built as a structured and extensible MVP, Defendrix emphasizes:
